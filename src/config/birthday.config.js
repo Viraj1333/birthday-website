@@ -20,6 +20,9 @@ const ordinal = (n) => {
   return n + (s[(v - 20) % 10] || s[v] || s[0]);
 };
 const AGE_TH = ordinal(AGE);
+// Resolve public assets correctly on local and GitHub Pages.
+const asset = (path) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 
 const config = {
   name: NAME,
@@ -40,7 +43,7 @@ const config = {
   //  instead (set fallbackMelody: false to turn that off).
   // ------------------------------------------------------------------
   music: {
-    src: '/music/birthday-music.mp3',
+    src: asset('/music/birthday-music.mp3'),
     volume: 0.5, // 0 = silent, 1 = full volume
     fallbackMelody: true,
   },
@@ -73,7 +76,7 @@ const config = {
     doors: {
       memories: { title: 'Little Moments', tagline: 'Photos of you & me' },
       story: { title: 'Our Story', tagline: 'How we grew up together' },
-      dreams: { title: 'Sky of Dreams', tagline: 'Catch the wish butterflies', photo: '/photos/dreams-door.jpg' },
+      dreams: { title: 'Sky of Dreams', tagline: 'Catch the wish butterflies', photo: asset('/photos/dreams-door.jpg')},
       celebrate: { title: 'The Celebration', tagline: 'Cake, candles & a wish' },
     },
     lastGift: {
@@ -126,16 +129,16 @@ const config = {
     // `focus` (optional) = which part of the photo stays visible when it's cropped,
     // e.g. 'center top', 'center 30%', 'left center'.
     photos: [
-      { src: '/photos/photo-1.jpg', caption: 'Partners in crime, always', shape: 'landscape' },
-      { src: '/photos/photo-2.jpg', caption: 'All grace, all heart', shape: 'tall' },
-      { src: '/photos/photo-3.jpg', caption: 'Just us, being us', shape: 'landscape' },
-      { src: '/photos/photo-4.jpg', caption: 'Sunshine in yellow', shape: 'tall' },
-      { src: '/photos/photo-5.jpg', caption: 'My favourite person to annoy', shape: 'landscape' },
-      { src: '/photos/photo-6.jpg', caption: 'Side by side, always', shape: 'tall' },
-      { src: '/photos/photo-7.jpg', caption: 'Growing up so fast', shape: 'portrait' },
-      { src: '/photos/photo-8.jpg', caption: 'Matching smiles', shape: 'landscape' },
-      { src: '/photos/photo-9.jpg', caption: 'Too many photos? Never.', shape: 'tall', focus: 'center' },
-      { src: '/photos/photo-10.jpg', caption: 'Little sister, big heart', shape: 'tall' },
+      { src: asset('/photos/photo-1.jpg'), caption: 'Partners in crime, always', shape: 'landscape' },
+      { src: asset('/photos/photo-2.jpg'), caption: 'All grace, all heart', shape: 'tall' },
+      { src: asset('/photos/photo-3.jpg'), caption: 'Just us, being us', shape: 'landscape' },
+      { src: asset('/photos/photo-4.jpg'), caption: 'Sunshine in yellow', shape: 'tall' },
+      { src: asset('/photos/photo-5.jpg'), caption: 'My favourite person to annoy', shape: 'landscape' },
+      { src: asset('/photos/photo-6.jpg'), caption: 'Side by side, always', shape: 'tall' },
+      { src: asset('/photos/photo-7.jpg'), caption: 'Growing up so fast', shape: 'portrait' },
+      { src: asset('/photos/photo-8.jpg'), caption: 'Matching smiles', shape: 'landscape' },
+      { src: asset('/photos/photo-9.jpg'), caption: 'Too many photos? Never.', shape: 'tall', focus: 'center' },
+      { src: asset('/photos/photo-10.jpg'), caption: 'Little sister, big heart', shape: 'tall' },
     ],
   },
 
@@ -152,31 +155,31 @@ const config = {
         when: '2009',
         title: 'The beginning of our little adventure',
         text: 'The day a tiny you arrived and quietly changed my whole world. I became a big brother, and nothing has been the same since.',
-        photo: '/photos/timeline-1.jpg',
+        photo: asset('/photos/timeline-1.jpg'),
       },
       {
         when: 'The early years',
         title: 'Our childhood memories',
         text: 'Blanket forts, cartoons on lazy afternoons, and secrets we promised never to tell.',
-        photo: '/photos/timeline-2.jpg',
+        photo: asset('/photos/timeline-2.jpg'),
       },
       {
         when: 'Always',
         title: 'The silly fights and funny moments',
         text: 'Fighting over the remote, the last sweet, the window seat — and laughing about it five minutes later.',
-        photo: '/photos/timeline-3.jpg',
+        photo: asset('/photos/timeline-3.jpg'),
       },
       {
         when: 'Year by year',
         title: 'Growing up together',
         text: 'Watching you grow braver, kinder and more “you” every year has been one of my quiet joys.',
-        photo: '/photos/timeline-4.jpg',
+        photo: asset('/photos/timeline-4.jpg'),
       },
       {
         when: '6 December 2026',
         title: `Today — celebrating your ${AGE_TH} birthday`,
         text: `And here we are. ${AGE} looks beautiful on you, and the best chapters are still being written.`,
-        photo: '/photos/timeline-5.jpg',
+        photo: asset('/photos/timeline-5.jpg'),
       },
     ],
   },
@@ -198,23 +201,23 @@ const config = {
     wishes: [
       {
         text: 'May you always find reasons to smile.',
-        photos: ['/photos/photo-4.jpg', '/photos/photo-6.jpg', '/photos/photo-2.jpg'],
+        photos: [asset('/photos/photo-4.jpg'), asset('/photos/photo-6.jpg'), asset('/photos/photo-2.jpg')],
       },
       {
         text: 'May your dreams become bigger than your fears.',
-        photos: ['/photos/photo-7.jpg', '/photos/timeline-1.jpg', '/photos/timeline-5.jpg'],
+        photos: [asset('/photos/photo-7.jpg'), asset('/photos/timeline-1.jpg'), asset('/photos/timeline-5.jpg')],
       },
       {
         text: 'May you meet people who appreciate your heart.',
-        photos: ['/photos/photo-3.jpg', '/photos/photo-8.jpg', '/photos/photo-1.jpg'],
+        photos: [asset('/photos/photo-3.jpg'), asset('/photos/photo-8.jpg'), asset('/photos/photo-1.jpg')],
       },
       {
         text: 'May you discover beautiful things about yourself.',
-        photos: ['/photos/timeline-2.jpg', '/photos/photo-10.jpg', '/photos/photo-9.jpg'],
+        photos: [asset('/photos/timeline-2.jpg'), asset('/photos/photo-10.jpg'), asset('/photos/photo-9.jpg')],
       },
       {
         text: 'May you always stay happy, confident, and fearless.',
-        photos: ['/photos/timeline-3.jpg', '/photos/us-together.jpg', '/photos/photo-5.jpg'],
+        photos: [asset('/photos/timeline-3.jpg'), asset('/photos/us-together.jpg'), asset('/photos/photo-5.jpg')],
       },
     ],
   },
@@ -237,20 +240,20 @@ const config = {
     collageHeading: 'A heart full of you',
     collageCenterText: 'years of you',
     collagePhotos: [
-      '/photos/photo-1.jpg',
-      '/photos/photo-4.jpg',
-      '/photos/timeline-1.jpg',
-      '/photos/photo-2.jpg',
-      '/photos/photo-6.jpg',
-      '/photos/timeline-2.jpg',
-      '/photos/photo-7.jpg',
-      '/photos/us-together.jpg',
-      '/photos/photo-10.jpg',
-      '/photos/timeline-3.jpg',
-      '/photos/photo-8.jpg',
-      '/photos/timeline-5.jpg',
-      '/photos/photo-5.jpg',
-      '/photos/photo-3.jpg',
+      asset('/photos/photo-1.jpg'),
+      asset('/photos/photo-4.jpg'),
+      asset('/photos/timeline-1.jpg'),
+      asset('/photos/photo-2.jpg'),
+      asset('/photos/photo-6.jpg'),
+      asset('/photos/timeline-2.jpg'),
+      asset('/photos/photo-7.jpg'),
+      asset('/photos/us-together.jpg'),
+      asset('/photos/photo-10.jpg'),
+      asset('/photos/timeline-3.jpg'),
+      asset('/photos/photo-8.jpg'),
+      asset('/photos/timeline-5.jpg'),
+      asset('/photos/photo-5.jpg'),
+      asset('/photos/photo-3.jpg'),
     ],
   },
 
@@ -259,7 +262,7 @@ const config = {
   // ------------------------------------------------------------------
   finale: {
     chapter: 'Epilogue',
-    photo: '/photos/finale-us.jpg',
+    photo: asset('/photos/finale-us.jpg'),
     photoShape: 'landscape', // 'landscape' or 'portrait'
     photoCaption: 'Me & you, always',
     heading: 'One last thing...',
@@ -302,13 +305,13 @@ const config = {
       "One day you'll walk under these cherry blossoms for real. And wherever you go, I'll be cheering for you.",
     galleryKicker: 'Postcards from your future',
     photos: [
-      { src: '/photos/japan/sakura-path.jpg', jp: '桜', place: 'Sakura season', caption: 'Walking under the cherry blossoms', w: 675, h: 1200 },
-      { src: '/photos/japan/torii-gates.jpg', jp: '鳥居', place: 'Fushimi Inari, Kyoto', caption: 'A thousand red gates', w: 736, h: 981 },
-      { src: '/photos/japan/shinjuku-night.jpg', jp: '新宿', place: 'Shinjuku, Tokyo', caption: 'Neon nights in the rain', w: 736, h: 460 },
-      { src: '/photos/japan/kyoto-pagoda.jpg', jp: '京都', place: 'Kyoto in autumn', caption: 'Old temples & red leaves', w: 736, h: 1307 },
-      { src: '/photos/japan/koi-garden.jpg', jp: '鯉', place: 'A quiet garden', caption: 'Stone bridges & koi ponds', w: 736, h: 1318 },
-      { src: '/photos/japan/tokyo-dusk.jpg', jp: '東京', place: 'Tokyo at dusk', caption: 'Evening trains through the blossoms', w: 736, h: 1308 },
-      { src: '/photos/japan/shibuya-crossing.jpg', jp: '渋谷', place: 'Shibuya Crossing', caption: 'The busiest crossing in the world', w: 675, h: 1200 },
+      { src: asset('/photos/japan/sakura-path.jpg'), jp: '桜', place: 'Sakura season', caption: 'Walking under the cherry blossoms', w: 675, h: 1200 },
+      { src: asset('/photos/japan/torii-gates.jpg'), jp: '鳥居', place: 'Fushimi Inari, Kyoto', caption: 'A thousand red gates', w: 736, h: 981 },
+      { src: asset('/photos/japan/shinjuku-night.jpg'), jp: '新宿', place: 'Shinjuku, Tokyo', caption: 'Neon nights in the rain', w: 736, h: 460 },
+      { src: asset('/photos/japan/kyoto-pagoda.jpg'), jp: '京都', place: 'Kyoto in autumn', caption: 'Old temples & red leaves', w: 736, h: 1307 },
+      { src: asset('/photos/japan/koi-garden.jpg'), jp: '鯉', place: 'A quiet garden', caption: 'Stone bridges & koi ponds', w: 736, h: 1318 },
+      { src: asset('/photos/japan/tokyo-dusk.jpg'), jp: '東京', place: 'Tokyo at dusk', caption: 'Evening trains through the blossoms', w: 736, h: 1308 },
+      { src: asset('/photos/japan/shibuya-crossing.jpg'), jp: '渋谷', place: 'Shibuya Crossing', caption: 'The busiest crossing in the world', w: 675, h: 1200 },
     ],
     closing: 'When you get there, send me a postcard. ✈️',
     closingSub: 'Until then, keep dreaming big, little sister.',
