@@ -1,0 +1,630 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/*  Base                                                              */
+/* ------------------------------------------------------------------ */
+:root {
+  color-scheme: dark;
+}
+
+html {
+  position: relative;
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  overflow-x: hidden;
+  background: #0b0a24;
+  color: #fff6ec;
+  font-family: Quicksand, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(247, 184, 212, 0.45);
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid #ffd98a;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Text treatments                                                   */
+/* ------------------------------------------------------------------ */
+.text-glow {
+  text-shadow: 0 0 24px rgba(255, 200, 225, 0.45), 0 2px 14px rgba(30, 10, 60, 0.55);
+}
+
+.text-soft-shadow {
+  text-shadow: 0 2px 16px rgba(50, 20, 80, 0.55);
+}
+
+.text-shimmer {
+  background: linear-gradient(
+    110deg,
+    #ffd9e8 0%,
+    #fff3d1 22%,
+    #f7b8d4 42%,
+    #e7d4ff 62%,
+    #ffe6b0 82%,
+    #ffd9e8 100%
+  );
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 7s linear infinite;
+  filter: drop-shadow(0 0 18px rgba(255, 190, 220, 0.4));
+}
+
+.text-gold {
+  background: linear-gradient(180deg, #fff7dc 0%, #ffe1a1 45%, #f5b971 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 14px rgba(255, 210, 140, 0.35));
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -250% center;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Stars                                                             */
+/* ------------------------------------------------------------------ */
+.star {
+  position: absolute;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
+  opacity: var(--o, 0.8);
+  animation: twinkle ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+.star-big::before,
+.star-big::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+  transform: translate(-50%, -50%);
+}
+.star-big::before {
+  width: 600%;
+  height: 1px;
+}
+.star-big::after {
+  width: 1px;
+  height: 600%;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: calc(var(--o, 0.8) * 0.25);
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: var(--o, 0.8);
+    transform: scale(1.15);
+  }
+}
+
+.shooting-star {
+  position: absolute;
+  width: 140px;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0));
+  opacity: 0;
+  transform: rotate(-32deg);
+  animation: shoot 13s ease-out infinite;
+}
+
+@keyframes shoot {
+  0% {
+    opacity: 0;
+    transform: rotate(-32deg) translateX(0);
+  }
+  2% {
+    opacity: 1;
+  }
+  9% {
+    opacity: 0;
+    transform: rotate(-32deg) translateX(-380px);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(-32deg) translateX(-380px);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Moon                                                              */
+/* ------------------------------------------------------------------ */
+.moon {
+  position: relative;
+  background: radial-gradient(circle at 36% 34%, #fffdf6 0%, #fff0d2 42%, #f4dcae 75%, #e6c48c 100%);
+  box-shadow: 0 0 60px 12px rgba(255, 232, 186, 0.45), inset -14px -12px 30px rgba(196, 150, 100, 0.35);
+}
+.moon::before,
+.moon::after {
+  content: '';
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(214, 178, 128, 0.45), rgba(214, 178, 128, 0) 70%);
+}
+.moon::before {
+  width: 26%;
+  height: 26%;
+  left: 52%;
+  top: 22%;
+}
+.moon::after {
+  width: 18%;
+  height: 18%;
+  left: 28%;
+  top: 58%;
+}
+
+.glow-pulse {
+  animation: glow-pulse 6s ease-in-out infinite;
+}
+@keyframes glow-pulse {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Clouds                                                            */
+/* ------------------------------------------------------------------ */
+.cloud {
+  position: absolute;
+  left: 0;
+  animation: drift linear infinite;
+  will-change: transform;
+}
+@keyframes drift {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(100vw);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Cherry blossom petals                                             */
+/* ------------------------------------------------------------------ */
+.petal-wrap {
+  position: absolute;
+  top: -6vh;
+  animation: petal-fall linear infinite;
+  will-change: transform;
+}
+.petal {
+  display: block;
+  width: var(--s);
+  height: calc(var(--s) * 0.78);
+  border-radius: 150% 0 150% 0;
+  background: linear-gradient(135deg, #ffe3ee 0%, #f9b6cf 55%, #f08db2 100%);
+  box-shadow: 0 0 6px rgba(255, 182, 213, 0.45);
+  opacity: 0.88;
+  animation: petal-sway ease-in-out infinite alternate;
+}
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(var(--dx), 115vh, 0);
+  }
+}
+@keyframes petal-sway {
+  0% {
+    transform: translateX(-14px) rotate(0deg) rotateY(0deg);
+  }
+  100% {
+    transform: translateX(14px) rotate(260deg) rotateY(160deg);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Fireflies & sparkles                                              */
+/* ------------------------------------------------------------------ */
+.firefly {
+  position: absolute;
+  border-radius: 9999px;
+  background: var(--c, #ffe9a8);
+  box-shadow: 0 0 8px 2px var(--c, #ffe9a8), 0 0 18px 6px rgba(255, 220, 140, 0.35);
+  animation-name: firefly-drift, firefly-blink;
+  animation-timing-function: ease-in-out, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+  animation-direction: alternate, normal;
+  will-change: transform, opacity;
+}
+@keyframes firefly-drift {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(calc(var(--fx) * 0.6), calc(var(--fy) * -0.4));
+  }
+  100% {
+    transform: translate(var(--fx), var(--fy));
+  }
+}
+@keyframes firefly-blink {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  45%,
+  60% {
+    opacity: 1;
+  }
+}
+
+.sparkle {
+  position: absolute;
+  color: #fff3c4;
+  text-shadow: 0 0 10px rgba(255, 230, 160, 0.9);
+  animation: sparkle 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes sparkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(90deg);
+  }
+}
+
+.float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Lanterns                                                          */
+/* ------------------------------------------------------------------ */
+.lantern-track {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 0;
+  animation: lantern-rise linear infinite;
+  will-change: transform, opacity;
+}
+.lantern-sway {
+  position: absolute;
+  top: 0;
+  animation: lantern-sway ease-in-out infinite alternate;
+}
+.lantern {
+  position: relative;
+  width: calc(20px * var(--ls, 1));
+  height: calc(28px * var(--ls, 1));
+  border-radius: 45% 45% 32% 32% / 40% 40% 30% 30%;
+  background: linear-gradient(180deg, #ffe7b3 0%, #ffb56b 55%, #ec7a4a 100%);
+  box-shadow: 0 0 calc(20px * var(--ls, 1)) calc(7px * var(--ls, 1)) rgba(255, 170, 90, 0.42),
+    inset 0 -5px 8px rgba(160, 60, 30, 0.35);
+  animation: lantern-glow 2.8s ease-in-out infinite;
+}
+.lantern::after {
+  content: '';
+  position: absolute;
+  left: 28%;
+  right: 28%;
+  bottom: 10%;
+  height: 34%;
+  border-radius: 50%;
+  background: radial-gradient(#fffbe6, rgba(255, 230, 160, 0));
+}
+@keyframes lantern-rise {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(-6%);
+    opacity: 0;
+  }
+}
+@keyframes lantern-sway {
+  from {
+    transform: translateX(-12px) rotate(-4deg);
+  }
+  to {
+    transform: translateX(12px) rotate(4deg);
+  }
+}
+@keyframes lantern-glow {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.18);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Balloons                                                          */
+/* ------------------------------------------------------------------ */
+.balloon {
+  position: relative;
+  width: var(--bw, 56px);
+  height: calc(var(--bw, 56px) * 1.22);
+  border-radius: 50% 50% 47% 47% / 55% 55% 45% 45%;
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.75) 0%, var(--bc) 32%, var(--bd) 100%);
+  box-shadow: inset -6px -10px 16px rgba(0, 0, 0, 0.12), 0 10px 30px -10px var(--bd);
+  animation: balloon-bob ease-in-out infinite alternate;
+}
+.balloon::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 10px;
+  height: 9px;
+  transform: translateX(-50%);
+  background: var(--bd);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.balloon::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 1px;
+  height: calc(var(--bw, 56px) * 1.8);
+  margin-top: 2px;
+  background: linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+}
+@keyframes balloon-bob {
+  from {
+    transform: translateY(0) rotate(-3deg);
+  }
+  to {
+    transform: translateY(-18px) rotate(3deg);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Cake candles                                                      */
+/* ------------------------------------------------------------------ */
+.flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flicker 0.9s ease-in-out infinite;
+}
+@keyframes flicker {
+  0%,
+  100% {
+    transform: scale(1, 1) skewX(0deg);
+  }
+  25% {
+    transform: scale(0.92, 1.08) skewX(-3deg);
+  }
+  50% {
+    transform: scale(1.05, 0.95) skewX(2deg);
+  }
+  75% {
+    transform: scale(0.96, 1.05) skewX(-1deg);
+  }
+}
+.flame-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: glow-pulse 1.6s ease-in-out infinite;
+}
+
+/* String lights */
+.bulb {
+  position: absolute;
+  width: 10px;
+  height: 14px;
+  margin-left: -5px;
+  border-radius: 50% 50% 45% 45%;
+  background: var(--c);
+  box-shadow: 0 0 10px 3px var(--c);
+  animation: bulb-blink 2.4s ease-in-out infinite;
+}
+.bulb::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  top: -4px;
+  height: 5px;
+  border-radius: 2px;
+  background: #5b4a6e;
+}
+@keyframes bulb-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Envelope & letter                                                 */
+/* ------------------------------------------------------------------ */
+.env-left {
+  clip-path: polygon(0 0, 54% 54%, 0 100%);
+  background: linear-gradient(120deg, #f4d3e3, #e9c1d8);
+}
+.env-right {
+  clip-path: polygon(100% 0, 46% 54%, 100% 100%);
+  background: linear-gradient(240deg, #f4d3e3, #e6bdd5);
+}
+.env-bottom {
+  clip-path: polygon(0 100%, 50% 44%, 100% 100%);
+  background: linear-gradient(0deg, #f9dfeb, #f0cbe0);
+}
+.env-flap {
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: linear-gradient(180deg, #fbe7f0 0%, #efc8dc 100%);
+}
+
+.letter-paper {
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 60%),
+    radial-gradient(140% 120% at 50% 50%, rgba(0, 0, 0, 0) 60%, rgba(214, 168, 150, 0.22) 100%),
+    #fff8ee;
+  box-shadow: 0 40px 80px -30px rgba(30, 10, 60, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.6),
+    0 0 60px rgba(255, 210, 180, 0.25);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Polaroids                                                         */
+/* ------------------------------------------------------------------ */
+.polaroid {
+  background: #fffaf3;
+  padding: 10px 10px 0;
+  border-radius: 3px;
+  box-shadow: 0 14px 30px -14px rgba(90, 40, 90, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.7);
+  transition: box-shadow 0.5s ease;
+}
+.polaroid:hover,
+.polaroid:focus-visible {
+  box-shadow: 0 26px 50px -16px rgba(200, 90, 150, 0.55), 0 0 34px rgba(255, 190, 225, 0.75),
+    0 0 0 1px rgba(255, 255, 255, 0.9);
+}
+
+.tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 84px;
+  height: 24px;
+  margin-left: -42px;
+  background: linear-gradient(90deg, rgba(255, 200, 222, 0.75), rgba(255, 222, 236, 0.8));
+  box-shadow: 0 2px 4px rgba(120, 60, 90, 0.12);
+  transform: rotate(-3deg);
+  z-index: 2;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Butterflies & garden                                              */
+/* ------------------------------------------------------------------ */
+.wing-l,
+.wing-r {
+  transform-box: fill-box;
+  animation: flap var(--flap, 0.32s) ease-in-out infinite alternate;
+}
+.wing-l {
+  transform-origin: 100% 50%;
+}
+.wing-r {
+  transform-origin: 0% 50%;
+}
+@keyframes flap {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0.22);
+  }
+}
+
+.flower-sway {
+  animation: flower-sway ease-in-out infinite alternate;
+}
+@keyframes flower-sway {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+
+.drift-path {
+  animation: drift-path linear infinite;
+  will-change: transform;
+}
+@keyframes drift-path {
+  0% {
+    transform: translate(0, 0) rotate(8deg);
+  }
+  25% {
+    transform: translate(28vw, -10vh) rotate(-6deg);
+  }
+  50% {
+    transform: translate(55vw, 4vh) rotate(10deg);
+  }
+  75% {
+    transform: translate(80vw, -8vh) rotate(-4deg);
+  }
+  100% {
+    transform: translate(110vw, 2vh) rotate(6deg);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Reduced motion                                                    */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .petal-wrap,
+  .cloud,
+  .lantern-track,
+  .shooting-star {
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+  .petal-wrap,
+  .shooting-star {
+    display: none;
+  }
+}
